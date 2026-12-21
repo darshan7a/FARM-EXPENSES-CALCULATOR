@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm Expense Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🌱 Farm Expense Calculator</h1>
+        <p>Manage your farming expenses and income easily</p>
+    </header>
+
+    <main>
+
+        <!-- DASHBOARD -->
+        <section class="container">
+            <h2>📊 Dashboard</h2>
+
+            <div class="dashboard-cards">
+
+                <div class="dashboard-card">
+                    <h3>Total Expenses</h3>
+                    <p id="dashboardExpenses">₹0</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Total Income</h3>
+                    <p id="dashboardIncome">₹0</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Profit / Loss</h3>
+                    <p id="dashboardProfit">₹0</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Expense Entries</h3>
+                    <p id="expenseCount">0</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Income Entries</h3>
+                    <p id="incomeCount">0</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ADD EXPENSE -->
+        <section class="container">
+            <h2>➕ Add Farm Expense</h2>
+
+            <form id="expenseForm">
+
+                <label for="crop">Crop Name</label>
+                <input type="text" id="crop"
+                    placeholder="Example: Tomato" required>
+
+                <label for="category">Expense Category</label>
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Seeds">Seeds</option>
+                    <option value="Fertilizers">Fertilizers</option>
+                    <option value="Pesticides">Pesticides</option>
+                    <option value="Labour">Labour</option>
+                    <option value="Water">Water</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Equipment">Equipment</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="amount">Amount (₹)</label>
+                <input type="number" id="amount"
+                    placeholder="Enter amount"
+                    min="0.01" step="0.01" required>
+
+                <button type="submit" id="addButton">
+                    Add Expense
+                </button>
+
+                <p id="message" class="message"></p>
+
+            </form>
+        </section>
+
+        <!-- EXPENSE DETAILS -->
+        <section class="container">
+            <h2>📋 Expense Details</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Crop Name</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expenseList"></tbody>
+                </table>
+            </div>
+
+            <h3 class="total">
+                Total Expenses: <span id="total">₹0</span>
+            </h3>
+        </section>
+
+        <!-- ADD INCOME -->
+        <section class="container">
+            <h2>💰 Add Farm Income</h2>
+
+            <form id="incomeForm">
+
+                <label for="incomeCrop">Crop Name</label>
+                <input type="text" id="incomeCrop"
+                    placeholder="Example: Tomato" required>
+
+                <label for="incomeAmount">Income Amount (₹)</label>
+                <input type="number" id="incomeAmount"
+                    placeholder="Enter income"
+                    min="0.01" step="0.01" required>
+
+                <button type="submit" id="incomeButton">
+                    Add Income
+                </button>
+
+                <p id="incomeMessage" class="message"></p>
+
+            </form>
+        </section>
+
+        <!-- INCOME DETAILS -->
+        <section class="container">
+            <h2>💵 Income Details</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Crop Name</th>
+                            <th>Income</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="incomeList"></tbody>
+                </table>
+            </div>
+
+            <h3 class="total">
+                Total Income: <span id="totalIncome">₹0</span>
+            </h3>
+        </section>
+
+        <!-- FINANCIAL SUMMARY -->
+        <section class="container">
+            <h2>📈 Financial Summary</h2>
+
+            <div class="summary">
+                <p>
+                    Total Expenses:
+                    <strong id="summaryExpenses">₹0</strong>
+                </p>
+
+                <p>
+                    Total Income:
+                    <strong id="summaryIncome">₹0</strong>
+                </p>
+
+                <p>
+                    Profit / Loss:
+                    <strong id="profitLoss">₹0</strong>
+                </p>
+            </div>
+        </section>
+
+        <!-- DOWNLOAD REPORT -->
+        <section class="container">
+            <h2>📥 Download Farm Reports</h2>
+
+            <p>Download your farming records as Excel-compatible CSV or PDF.</p>
+
+            <button type="button" id="downloadButton">
+                Download Excel Report
+            </button>
+
+            <button type="button" id="pdfButton">
+                Download PDF Report
+            </button>
+        </section>
+
+        <!-- CROP-WISE REPORT -->
+        <section class="container">
+            <h2>🌾 Crop-Wise Report</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Crop Name</th>
+                            <th>Expenses</th>
+                            <th>Income</th>
+                            <th>Profit / Loss</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cropReportList"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Farm Expense Calculator | Manage Your Farm Smartly 🌱</p>
+    </footer>
+
+    <!-- PDF LIBRARY -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- MAIN JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
